@@ -1,5 +1,48 @@
 <?xml version='1.0' encoding='UTF-8' standalone='yes'?>
 <addons>
+<addon id="plugin.video.rtpplay" name="RTP Play" version="7.0.2" provider-name="enen92, guipenedo, chapas">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.module.routing" version="0.2.0"/>
+        <import addon="script.module.requests" version="2.12.4"/>
+        <import addon="script.module.inputstreamhelper" version="0.4.2"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="main.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.service" library="service.py"/>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Play live and on-demand broadcasts from RTP Play</summary>
+        <description lang="en_GB">Play live and on-demand broadcasts from RTP Play</description>
+        <summary lang="pt_PT">Emissões em direto e em diferido da RTP Play</summary>
+        <description lang="pt_PT">Emissões em direto e em diferido da RTP Play</description>
+        <language>pt</language>
+        <platform>all</platform>
+        <license>GPL-3.0</license>
+        <forum>https://forum.kodi.tv/showthread.php?tid=154645</forum>
+        <website>http://rtp.pt/play</website>
+        <email>enen92@kodi.tv</email>
+        <source>https://github.com/chapas/plugin.video.rtpplay</source>
+        <news>
+            Version 7.0.2 (30/11/2026)
+                - Alphabetical category pagination (next/previous page browsing)
+                - Prefer HLS for playback
+                - Use drm_legacy for Widevine on Kodi 22
+                - Fork build maintained by chapas, includes fixes not yet merged upstream
+            Version 7.0.0 (8/10/2026)
+                - Use the RTP Play website instead of the mobile app API, which no longer accepts requests
+                - Support DRM protected content (RTP2 live and most on demand TV) through inputstream.adaptive and Widevine
+                - Search now lists episodes directly
+                - Log in with your RTP account to use your favourites and continue watching
+        </news>
+        <disclaimer lang="en_GB">The plugin is unofficial and not endorsed by RTP. Expect it to break. </disclaimer>
+        <disclaimer lang="pt_PT">Este plugin não é oficial nem desenvolvido pela RTP. </disclaimer>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>
 <addon id="repository.chapasaddons" name="chapas Addons Repository" version="1.0.0" provider-name="chapas">
   <extension point="xbmc.addon.repository" name="chapas Addons">
 	<dir>
